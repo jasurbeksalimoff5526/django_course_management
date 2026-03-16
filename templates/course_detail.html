@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>{{ course.title }}</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.course-container{
+width:900px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border-radius:20px;
+padding:50px;
+box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+.course-title{
+font-size:38px;
+font-weight:600;
+margin-bottom:15px;
+}
+
+.teacher{
+opacity:0.8;
+margin-bottom:20px;
+}
+
+.description{
+margin-bottom:25px;
+line-height:1.6;
+}
+
+.price{
+font-size:22px;
+font-weight:600;
+margin-bottom:30px;
+}
+
+/* FORM */
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+input,select{
+padding:12px;
+border:none;
+border-radius:8px;
+outline:none;
+}
+
+button{
+grid-column:span 2;
+padding:14px;
+border:none;
+border-radius:30px;
+font-size:16px;
+background:linear-gradient(to right,#00c6ff,#0072ff);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+}
+
+.back{
+display:inline-block;
+margin-top:25px;
+text-decoration:none;
+color:#ccc;
+}
+
+.back:hover{
+color:white;
+}
+
+.open-form-btn{
+padding:14px 30px;
+border:none;
+border-radius:30px;
+font-size:16px;
+background:linear-gradient(to right,#00c6ff,#0072ff);
+color:white;
+cursor:pointer;
+margin-bottom:20px;
+}
+
+.hidden-form{
+display:none;
+animation:fadeIn 0.4s ease;
+}
+
+.cancel-btn{
+background:#444;
+margin-top:10px;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(-10px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+
+</style>
+
+</head>
+<body>
+
+<div class="course-container">
+
+<div class="course-title">
+{{ course.title }}
+</div>
+
+<div class="teacher">
+O'qituvchi: {{ course.instructor_name }}
+</div>
+
+<div class="description">
+<p><h1> Kursda nimalarni o'rganasiz </h1></p>
+<br>{{ course.description|linebreaks }}
+</div>
+
+<div class="price">
+Narxi: ${{ course.price }}
+</div>
+
+
+
+<button class="open-form-btn" onclick="toggleForm()">
+Kursga yozilish
+</button>
+
+<form id="enrollForm" method="POST" action="{% url 'student_enroll' %}" class="hidden-form">
+{% csrf_token %}
+
+<input type="hidden" name="course_id" value="{{ course.id }}">
+<input type="hidden" name="status" value="active">
+
+<div class="form-grid">
+
+<input type="text" name="full_name" placeholder="Ismingiz" required>
+
+<input type="email" name="email" placeholder="Email">
+
+<input type="text" name="phone" placeholder="Telefon" required>
+
+<input type="number" name="age" placeholder="Yoshingiz" required>
+
+<select name="level">
+<option value="beginner">Beginner</option>
+<option value="intermediate">Intermediate</option>
+<option value="advanced">Advanced</option>
+</select>
+
+<select name="status">
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+<option value="graduated">Graduated</option>
+</select>
+
+<button type="submit">
+Ro'yxatdan o'tish
+</button>
+
+<button type="button" onclick="toggleForm()" class="cancel-btn">
+Bekor qilish
+</button>
+
+</div>
+
+</form>
+<br>
+<a href="/course/" class="back">
+← Kurslar ro'yxatiga qaytish
+</a>
+
+</div>
+<script>
+
+function toggleForm(){
+
+const form = document.getElementById("enrollForm");
+
+if(form.style.display === "none" || form.style.display === ""){
+    form.style.display = "block";
+}
+else{
+    form.style.display = "none";
+}
+
+}
+
+</script>
+</body>
+</html>

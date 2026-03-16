@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Online O'quv Markazi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#2b5876,#4e4376);
+color:white;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+/* NAVBAR */
+
+nav{
+background:#111827;
+display:flex;
+justify-content:center;
+gap:40px;
+padding:18px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#60a5fa;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+padding:60px 20px 30px;
+}
+
+header h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+header p{
+opacity:0.8;
+}
+
+/* CONTAINER */
+
+.container{
+width:85%;
+margin:auto;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:30px;
+border-radius:15px;
+text-align:center;
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 8px 25px rgba(0,0,0,0.4);
+}
+
+.card h2{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.card p{
+opacity:0.8;
+}
+
+/* BUTTON MENU */
+
+.menu{
+margin-top:50px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 30px;
+border-radius:30px;
+text-decoration:none;
+font-size:16px;
+font-weight:500;
+transition:0.3s;
+}
+
+.btn-course{
+background:#22c55e;
+color:white;
+}
+
+.btn-student{
+background:#f59e0b;
+color:white;
+}
+
+.btn:hover{
+opacity:0.85;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:auto;
+text-align:center;
+padding:20px;
+opacity:0.7;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+<a href="/">Home</a>
+<a href="/course/">Kurslar</a>
+<a href="/students/">O'quvchilar</a>
+<a href="/admin/">Admin</a>
+</nav>
+
+<header>
+<h1>Online O'quv markazi</h1>
+<p>Tizim orqali kurslar va o'quvchilarni boshqaring</p>
+</header>
+
+
+<div class="container">
+
+<div class="dashboard">
+
+<div class="card">
+<h2>{{ course_count }}</h2>
+<p>Kurslar</p>
+</div>
+
+<div class="card">
+<h2>{{ student_count }}</h2>
+<p>O'quvchilar</p>
+</div>
+
+</div>
+
+
+<div class="menu">
+
+<a href="/course/" class="btn btn-course">
+Kurslar haqida batafsil
+</a>
+{##}
+{#<a href="/students/" class="btn btn-student">#}
+{#O'quvchilar#}
+{#</a>#}
+
+</div>
+
+</div>
+
+<footer>
+Course Management System
+</footer>
+
+</body>
+</html>
